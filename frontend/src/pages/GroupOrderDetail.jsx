@@ -34,7 +34,7 @@ import { Avatar, Button, CopyButton, EmptyState, ErrorState, InlineNote, Modal, 
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import api, { getErrorMessage } from '../services/api'
-import { cn, expiresIn, formatDateTime, formatShortDate, inr } from '../lib/utils'
+import { appUrl, cn, expiresIn, formatDateTime, formatShortDate, inr } from '../lib/utils'
 
 const GROUP_STATUS = {
   open: { label: 'Open · adding picks', tone: 'bg-blue-50 text-blue-700 ring-blue-100' },
@@ -340,7 +340,7 @@ export default function GroupOrderDetail() {
   const bd = group.breakdown
   const statusMeta = GROUP_STATUS[group.status] || GROUP_STATUS.open
   const timer = expiresIn(group.expires_at)
-  const shareUrl = `${window.location.origin}/group-orders?code=${group.code}`
+  const shareUrl = appUrl(`/group-orders?code=${group.code}`)
   const myDue = me ? (isOpen ? me.total_due ?? me.amount_due ?? 0 : me.total_due ?? me.amount_due ?? 0) : 0
   const emptyMembers = group.members.filter((m) => !m.items.length)
   const placeable = isOwner && isOpen && emptyMembers.length === 0 && bd.total > 0

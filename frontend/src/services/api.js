@@ -2,8 +2,32 @@ import axios from 'axios'
 
 export const TOKEN_KEY = 'campuspass_token'
 
+// "/api" (proxied to Flask locally / served by Flask in Docker) unless a full
+// API URL is provided at build time, e.g. GitHub Pages calling the Railway API.
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
+
+// Deploy base path: "/" normally, "/Swiggy-Campuspass/" on GitHub Pages.
+const ASSET_BASE = import.meta.env.BASE_URL || '/'
+
+// When hosted under a sub-path, prefix "/images/..." paths returned by the API
+// (dish, restaurant and order images) so they resolve inside the app folder.
+function withAssetBase(value) {
+  if (typeof value === 'string') {
+    return value.startsWith('/images/') ? `${ASSET_BASE.replace(/\/$/, '')}${value}` : value
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) value[i] = withAssetBase(value[i])
+    return value
+  }
+  if (value && typeof value === 'object') {
+    for (const key of Object.keys(value)) value[key] = withAssetBase(value[key])
+    return value
+  }
+  return value
+}
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE,
   timeout: 25000,
   headers: { 'Content-Type': 'application/json' },
 })
@@ -15,7 +39,10 @@ api.interceptors.request.use((config) => {
 })
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (ASSET_BASE !== '/' && response.data) response.data = withAssetBase(response.data)
+    return response
+  },
   (error) => {
     const status = error.response?.status
     const url = error.config?.url || ''

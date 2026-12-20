@@ -131,6 +131,14 @@ export function imageUrl(path, fallback = '/images/mealprep.jpg') {
   return path || fallback
 }
 
+// Absolute URL for an in-app path, respecting the deploy base
+// ("/" locally / on Railway, "/Swiggy-Campuspass/" on GitHub Pages).
+export function appUrl(path = '/') {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+  const suffix = path.startsWith('/') ? path : `/${path}`
+  return `${window.location.origin}${base}${suffix}`
+}
+
 export function initialsOf(name = '') {
   return (
     name

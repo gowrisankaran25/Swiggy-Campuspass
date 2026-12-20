@@ -36,7 +36,7 @@ import { Avatar, Button, CopyButton, EmptyState, ErrorState, InlineNote, Modal, 
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import api, { getErrorMessage } from '../services/api'
-import { cn, formatShortDate, inr, timeAgo } from '../lib/utils'
+import { appUrl, cn, formatShortDate, inr, timeAgo } from '../lib/utils'
 
 const TIER_STYLES = {
   Bronze: { chip: 'bg-orange-50 text-orange-800 ring-orange-200', bar: 'from-orange-400 to-amber-600', icon: Award },
@@ -494,7 +494,7 @@ export default function Rewards() {
                 <CopyButton text={data.referral.code} label="Copy code" className="shrink-0" toastText="Referral code copied!" />
               </div>
               <CopyButton
-                text={`${window.location.origin}${data.referral.link}`}
+                text={appUrl(data.referral.link)}
                 label="Copy invite link"
                 variant="secondary"
                 className="mt-2 w-full justify-center"

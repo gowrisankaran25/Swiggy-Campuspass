@@ -24,7 +24,7 @@ import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { useMeta } from '../hooks/useMeta'
 import { getErrorMessage, getFieldErrors } from '../services/api'
-import { cn, formatShortDate, inr } from '../lib/utils'
+import { appUrl, cn, formatShortDate, inr } from '../lib/utils'
 
 const DIETS = [
   { id: 'any', label: 'Anything', desc: 'No restrictions' },
@@ -539,7 +539,7 @@ export default function Profile() {
               <CopyButton text={user.referral_code} label="Copy" className="shrink-0" toastText="Referral code copied!" />
             </div>
             <CopyButton
-              text={`${window.location.origin}/register?ref=${user.referral_code}`}
+              text={appUrl(`/register?ref=${user.referral_code}`)}
               label="Copy invite link"
               variant="secondary"
               className="mt-2 w-full justify-center"
