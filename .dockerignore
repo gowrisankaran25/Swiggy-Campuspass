@@ -1,0 +1,20 @@
+# Version control / docs
+.git
+.gitignore
+*.md
+
+# Frontend build artefacts and dependencies (rebuilt inside the image)
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Python virtualenvs and caches (reinstalled inside the image)
+backend/.venv
+**/__pycache__
+**/*.pyc
+backend/.env
+
+# Local tooling
+.venv
+.idea
+.vscode

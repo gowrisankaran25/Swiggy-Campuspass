@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+backend/.venv/
+.venv/
+
+# Build output
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Logs and OS/editor noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

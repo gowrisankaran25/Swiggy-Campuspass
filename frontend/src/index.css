@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --brand: #fc8019;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink-900 antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-ink-900;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-white shadow-[0_10px_24px_-10px_rgba(252,128,25,0.8)] hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-[0_14px_28px_-10px_rgba(252,128,25,0.85)] active:translate-y-0;
+  }
+  .btn-dark {
+    @apply bg-ink-900 text-white hover:-translate-y-0.5 hover:bg-ink-800 hover:shadow-card-hover active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200 hover:bg-brand-100;
+  }
+  .btn-outline {
+    @apply bg-white text-ink-800 ring-1 ring-inset ring-ink-200 hover:bg-ink-50 hover:ring-ink-300;
+  }
+  .btn-ghost {
+    @apply text-ink-700 hover:bg-ink-100/80 hover:text-ink-900;
+  }
+  .btn-danger {
+    @apply bg-red-50 text-red-700 ring-1 ring-inset ring-red-200 hover:bg-red-100;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs;
+  }
+  .btn-md {
+    @apply px-5 py-2.5 text-sm;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-[15px];
+  }
+
+  .card {
+    @apply rounded-3xl border border-ink-100 bg-white shadow-soft;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-brand-100 hover:shadow-card-hover;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-sm font-medium text-ink-900 placeholder:font-normal placeholder:text-ink-400 transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-ink-50;
+  }
+  .input-error {
+    @apply border-red-300 focus:border-red-400 focus:ring-red-100;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-bold text-ink-800;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-600;
+  }
+  .section-pad {
+    @apply px-4 py-16 sm:px-6 md:py-24 lg:px-8;
+  }
+  .glass {
+    @apply border border-white/60 bg-white/80 backdrop-blur-xl;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-2xl bg-ink-100;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent;
+    animation: shimmer 1.6s infinite;
+  }
+  .divider {
+    @apply h-px w-full bg-ink-100;
+  }
+  .link {
+    @apply font-bold text-brand-600 underline-offset-4 transition hover:text-brand-700 hover:underline;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-200;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgba(28, 25, 23, 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bg-hero-glow {
+    background:
+      radial-gradient(900px 540px at 88% -6%, rgba(252, 128, 25, 0.2), transparent 62%),
+      radial-gradient(700px 420px at -8% 24%, rgba(255, 184, 0, 0.14), transparent 60%),
+      linear-gradient(180deg, #fffaf5 0%, #fbf8f4 100%);
+  }
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, black 82%, transparent 100%);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Chart container fixes */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}

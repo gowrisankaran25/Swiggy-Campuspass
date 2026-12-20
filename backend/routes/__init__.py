@@ -1,0 +1,1 @@
+"""CampusPass API blueprint package."""
