@@ -6,7 +6,7 @@ CampusPass is a student-first food membership prototype built for the **Swiggy F
 
 > **Prototype disclaimer:** This is an independent hackathon prototype. It is **not affiliated with, endorsed by, or integrated with Swiggy's live services or APIs**. All ordering, delivery tracking, payments, OTP verification and notifications are simulated in a sandbox. No real payments are collected.
 
-**Live demo:** https://campuspass-production-96623500.up.railway.app — single Railway service running the Flask API and the built React app (auto-seeded SQLite database).
+**Live demo:** **https://gowrisankaran25.github.io/Swiggy-Campuspass/** — React frontend on GitHub Pages (auto-deployed by GitHub Actions) calling the Flask API and built-in SPA host at **https://campuspass-production-96623500.up.railway.app** (single Railway service, auto-seeded SQLite database). Both URLs run the same app.
 
 ---
 
@@ -192,6 +192,15 @@ With `frontend/dist` present, Flask serves the built app at **http://127.0.0.1:5
 docker build -t swiggy-campuspass .
 docker run -p 8080:8080 -e SECRET_KEY=change-me swiggy-campuspass
 ```
+
+### 4. Deployment
+
+| Target | What runs there | How it deploys |
+|---|---|---|
+| **Railway** (`campuspass` service) | Docker image: Flask API + built React SPA + auto-seeded SQLite | Connected to this GitHub repo (`main`); every push redeploys via the root `Dockerfile`. |
+| **GitHub Pages** (`/Swiggy-Campuspass/`) | Static React build only, calling the Railway API | `.github/workflows/deploy-pages.yml` builds `frontend/` with `VITE_BASE_PATH=/Swiggy-Campuspass/` and `VITE_API_URL=https://campuspass-production-96623500.up.railway.app/api`, copies `index.html` → `404.html` for SPA deep links, and publishes `frontend/dist` with `actions/deploy-pages`. |
+
+If the Railway API URL changes, update `VITE_API_URL` in `.github/workflows/deploy-pages.yml` and push.
 
 ### Environment variables (`backend/.env`, see `.env.example`)
 

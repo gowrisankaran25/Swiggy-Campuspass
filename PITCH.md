@@ -3,7 +3,7 @@
 **One line:** Great food. Student prices. A verified-student membership that makes every campus meal cheaper, smarter and social.
 
 **Challenge:** Swiggy Food for Thought Challenge 2.0
-**Live prototype:** https://campuspass-production-96623500.up.railway.app
+**Live prototype:** https://gowrisankaran25.github.io/Swiggy-Campuspass/ (frontend on GitHub Pages, Flask API on Railway) · all-in-one mirror: https://campuspass-production-96623500.up.railway.app
 **Prototype note:** Independent hackathon prototype. Not affiliated with or integrated with Swiggy's live services; ordering, payments, delivery, OTP and notifications are sandbox simulations.
 
 ---

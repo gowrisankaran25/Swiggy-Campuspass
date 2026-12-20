@@ -2,7 +2,8 @@
 
 A 5–8 minute walkthrough for judges, mentors and reviewers. Every screen is backed by the live Flask API and SQLite database; nothing is mocked in the UI.
 
-- **Live demo:** https://campuspass-production-96623500.up.railway.app
+- **Live demo (GitHub Pages):** https://gowrisankaran25.github.io/Swiggy-Campuspass/
+- **Live demo (all-in-one on Railway):** https://campuspass-production-96623500.up.railway.app
 - **Local demo:** `http://127.0.0.1:5173` (see [README.md](README.md#run-it-locally))
 - **Demo password:** `demo1234` (or use the 1-click demo login buttons)
 

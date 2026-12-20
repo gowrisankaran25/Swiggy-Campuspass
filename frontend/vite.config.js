@@ -14,7 +14,9 @@ function imageBasePlugin(basePath) {
     enforce: 'pre',
     transform(code, id) {
       if (basePath === '/' || !/\.(jsx?|tsx?)$/.test(id) || !code.includes('/images/')) return null
-      const rewritten = code.replace(/(["'`])\/images\//g, `$1${basePath}images/`)
+      // Match only real image file references ("/images/dosa.jpg"), never the
+      // "/images/" prefix check used by services/api.js at runtime.
+      const rewritten = code.replace(/(["'`])\/images\/(?=[A-Za-z0-9_-])/g, `$1${basePath}images/`)
       return rewritten === code ? null : { code: rewritten, map: null }
     },
   }
